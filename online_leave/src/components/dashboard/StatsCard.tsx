@@ -1,0 +1,46 @@
+import { cn } from '@/lib/utils';
+import { LucideIcon } from 'lucide-react';
+
+interface StatsCardProps {
+  title: string;
+  value: string | number;
+  subtitle?: string;
+  icon: LucideIcon;
+  trend?: {
+    value: number;
+    isPositive: boolean;
+  };
+  className?: string;
+}
+
+export function StatsCard({ title, value, subtitle, icon: Icon, trend, className }: StatsCardProps) {
+  return (
+    <div
+      className={cn(
+        "bg-card rounded-xl p-6 shadow-card hover:shadow-card-hover transition-all duration-300",
+        className
+      )}
+    >
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-muted-foreground text-sm font-medium mb-1">{title}</p>
+          <p className="text-3xl font-bold">{value}</p>
+          {subtitle && (
+            <p className="text-muted-foreground text-sm mt-1">{subtitle}</p>
+          )}
+          {trend && (
+            <p className={cn(
+              "text-sm font-medium mt-2",
+              trend.isPositive ? "text-success" : "text-destructive"
+            )}>
+              {trend.isPositive ? '↑' : '↓'} {Math.abs(trend.value)}% from last month
+            </p>
+          )}
+        </div>
+        <div className="p-3 rounded-xl bg-primary/10">
+          <Icon className="h-6 w-6 text-primary" />
+        </div>
+      </div>
+    </div>
+  );
+}
